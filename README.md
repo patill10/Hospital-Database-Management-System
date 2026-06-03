@@ -15,30 +15,31 @@ This project designs and deploys a clean relational system focused on an adminis
 
 ## Database Design
 The system structure emphasizes logical entity-relationship normalization rules, minimizing row anomalies by using localized transactional tracking.
-   +-------------------+             +-------------------+
-   |      Doctors      |             |     Patients      |
-   +-------------------+             +-------------------+
-   | PK | DoctorID     |             | PK | PatientID    |
-   |    | FirstName    |             |    | FirstName    |
-   |    | LastName     |             |    | LastName     |
-   |    | Specialty    |             |    | Gender       |
-   |    | Department   |             |    | DateOfBirth  |
-   |    | ContactNo    |             |    | AdmissionDate|
-   +---------+---------+             +---------+---------+
-             |                                 |
-             +----------------+----------------+
-                              |
-                              v
-                   +---------------------+
-                   |    Appointments     |
-                   +---------------------+
-                   | PK | AppointmentID  |
-                   | FK | PatientID      |
-                   | FK | DoctorID       |
-                   |    | AppointmentDate|
-                   |    | Status         |
-                   |    | BillingAmount  |
-                   +---------------------+
+   ### Schema Relationships
+
+| Table | Column Name | Data Type | Constraint / Key |
+| :--- | :--- | :--- | :--- |
+| **Doctors** | DoctorID | INT | PRIMARY KEY |
+| | FirstName | VARCHAR(50) | NOT NULL |
+| | LastName | VARCHAR(50) | NOT NULL |
+| | Specialty | VARCHAR(100) | NOT NULL |
+| | Department | VARCHAR(50) | NOT NULL |
+| | ContactNumber | VARCHAR(15) | |
+
+| **Patients** | PatientID | INT | PRIMARY KEY |
+| | FirstName | VARCHAR(50) | NOT NULL |
+| | LastName | VARCHAR(50) | NOT NULL |
+| | Gender | CHAR(1) | CHECK (M, F, O) |
+| | DateOfBirth | DATE | NOT NULL |
+| | AdmissionDate | DATE | NOT NULL |
+| | BloodType | VARCHAR(5) | |
+
+| **Appointments**| AppointmentID| INT | PRIMARY KEY |
+| | PatientID | INT | FOREIGN KEY (Patients.PatientID) |
+| | DoctorID | INT | FOREIGN KEY (Doctors.DoctorID) |
+| | AppointmentDate| DATETIME | NOT NULL |
+| | Status | VARCHAR(15) | CHECK (Scheduled, Completed, No-Show) |
+| | BillingAmount | DECIMAL(10,2)| NOT NULL |
 
 ### Primary Entity Elements
 * **Doctors:** Maps core data attributes including department lines (Cardiology, Pediatrics, General Medicine).
