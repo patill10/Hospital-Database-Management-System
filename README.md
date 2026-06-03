@@ -25,7 +25,6 @@ The system structure emphasizes logical entity-relationship normalization rules,
 | | Specialty | VARCHAR(100) | NOT NULL |
 | | Department | VARCHAR(50) | NOT NULL |
 | | ContactNumber | VARCHAR(15) | |
-
 | **Patients** | PatientID | INT | PRIMARY KEY |
 | | FirstName | VARCHAR(50) | NOT NULL |
 | | LastName | VARCHAR(50) | NOT NULL |
@@ -33,7 +32,6 @@ The system structure emphasizes logical entity-relationship normalization rules,
 | | DateOfBirth | DATE | NOT NULL |
 | | AdmissionDate | DATE | NOT NULL |
 | | BloodType | VARCHAR(5) | |
-
 | **Appointments**| AppointmentID| INT | PRIMARY KEY |
 | | PatientID | INT | FOREIGN KEY (Patients.PatientID) |
 | | DoctorID | INT | FOREIGN KEY (Doctors.DoctorID) |
